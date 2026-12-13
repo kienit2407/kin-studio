@@ -26,7 +26,7 @@ Other skills own these parts.
    - a command described in words instead of shown ready to paste
    - a term the reader never saw defined (one name per thing: unslop rule 11)
    - a number with no unit, scope, or date
-5. **Cold read.** Start a fresh agent in `cheap` mode (`../quoc-studio/models.md`) with only the reader line and the text. It answers in at most 60 words: the point, the next action, and each line it reread or could not follow. Fix those lines, then rerun once. Start it as `../delegate/SKILL.md` says. Skip it for a chat answer or a message under 120 words, and reread against steps 2 to 4 yourself. Done when the restated point and action match yours.
+5. **Cold read.** Start a fresh agent on the saved Review role (`../kin-studio/models.md`) with only the reader line and the text. It answers in at most 60 words: the point, the next action, and each line it reread or could not follow. Fix those lines, then rerun once. Start it as `../delegate/SKILL.md` says. Skip it for a chat answer or a message under 120 words, and reread against steps 2 to 4 yourself. Done when the restated point and action match yours.
 
 ## Kinds
 
@@ -37,7 +37,7 @@ Step 3 uses the row for the kind. Read the file it names first. A new kind is a 
 | Chat answer, message, status update, handoff, file the user opens | [kinds.md](kinds.md) |
 | Report | [report.md](report.md) |
 | Docs, RFC, README | [docs.md](docs.md) |
-| PR body | [docs.md](docs.md), then `../quoc-studio/pr-body.md` |
+| PR body | [docs.md](docs.md), then `../kin-studio/pr-body.md` |
 | Commit message | [docs.md](docs.md) |
 | Article, from ideas or raw material | [article.md](article.md) |
 

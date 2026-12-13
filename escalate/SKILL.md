@@ -1,41 +1,24 @@
 ---
 name: escalate
-description: Keep fixes at the cause and get a read-only second opinion from a fresh subagent. Use before changing frozen behavior, before compensating for a known cause, before adding a second mechanism, or after a second bug in new code.
+description: Stop a stalled fix loop, challenge the cause with a fresh Antigravity advisor, and choose a smaller justified fix or ask for boost.
 ---
 
-# Escalate
+# Escalate at the cause
 
-Long runs fail in one shape: the cause is found early, then each fix adds **compensation** around it instead of removing it, each review finds a race in that, and the next fix compensates again.
+Stop editing immediately when the same gate fails after two fix rounds, a hypothesis repeats without new evidence, or a third attempt fails. Also seek advice before changing behavior outside the request, compensating downstream for a known cause, or adding another mechanism for the same problem. A large task alone is not a trigger.
 
-## Terms
+1. **Pin the ask.** Quote the requested change and list behavior outside scope. Existing user approval still applies; ask only for a new behavior change outside that authorization.
+2. **Summarize the cause.** Name the first failing point and evidence, or say `unknown`. List each failed hypothesis, attempted fix, observed result, shared premise and an observation that could disprove it. Do not run another speculative edit while this is unresolved.
+3. **Find smaller fixes.** Consider removing the faulty change, correcting ordering, reusing an existing signal, or narrowing the case. List candidate files and why each removes the cause. Include every mechanism already added and what could be deleted.
+4. **Resolve and dispatch.** Read `../kin-studio/models.md` and resolve the active project/global config automatically:
 
-- **Frozen**: every behavior the user did not ask to change (what users see, flows, defaults, timing, APIs, data formats, config). Changing it needs user approval.
-- **Compensation**: a change downstream of a known cause, such as a placeholder state, overlay, retry, timeout, fallback, flag, handshake, cache, or guard. Legitimate only when the cause is outside your control.
-- **Mechanism**: new state, ids, tokens, handshakes, queues, timers, lifecycles, windows, processes, or layers.
+   ```sh
+   ESCALATION_MODEL=$(python3 /absolute/path/to/kin-studio/config.py resolve escalate) || exit
+   TASK_PROMPT=$(cat /absolute/path/to/escalation-brief.txt) || exit
+   agy -p "$TASK_PROMPT" --model "$ESCALATION_MODEL"
+   ```
 
-## Triggers
+   This resolves to `gemini-4-neon-high`, or `gemini-4-carbon-high` for `heavy` under the Ultra policy. Follow `../delegate/SKILL.md`: fresh context, read-only advisor, full ask, root-cause evidence, failed hypotheses, files/diff and exact rubric. Ask for the smallest cause-level fix, assumptions to falsify, and what to remove. Do not invent stronger IDs or silently change mode.
+5. **Choose once.** Run the advisor's distinguishing observation before adopting a fix. If evidence supports one new route, try that route once and verify. If unavailable, still unresolved or unsuccessful, stop and report the evidence and recommendation; ask the user to invoke Antigravity's `/boost` for deeper reasoning. Do not loop on unchanged conditions or claim an unavailable advisor ran.
 
-Only these call the advisor. A /goal or a multi-item task is not a trigger by itself. When one fires, the advisor call is your next action, before more code or diagnosis:
-
-- The plan changes frozen behavior.
-- The cause is named and the plan is compensation.
-- The plan adds a second mechanism for the same item.
-- A review or test found a second bug in code you wrote this session.
-- One item has had two continuations without a `PASS`.
-- A PR reached two fix rounds, or a non-hard agent proposed a design, interface, or naming.
-
-## Steps
-
-1. **Pin the ask.** Quote the user's words and list the behaviors they asked to change. Everything else is frozen.
-2. **State the cause.** One sentence naming the first place the system goes wrong, plus evidence, or `unknown` with the evidence you have.
-3. **List fixes at the cause**, smallest first, with files and lines. Try first: revert the change that introduced it, reorder so the bad state never happens, defer the step until its dependency is ready, reuse an existing signal or API, narrow to the reported case. Pick the smallest that removes the cause, or give one sentence of evidence why it fails.
-4. **Ask the advisor** when a trigger fires. Brief it with the goal, the quoted ask, the frozen list, the cause, every mechanism already added, your next step, the candidates, and file pointers. Ask: is there a smaller fix that removes the cause, does the plan change frozen behavior or add compensation, and what would you delete? Run it as in **Advisor** this turn and wait.
-5. **Act on the verdict.** Take the smaller fix and delete the mechanism it replaces. To keep your plan, write one sentence of evidence why the smaller fix fails. List frozen-behavior changes under **Proposed** in your report until the user approves.
-
-For a task with several items, keep a short table of each item and its status (`open`, `PASS`, `blocked`, `proposed`), and move to the oldest `open` item after two continuations without progress.
-
-## Advisor
-
-A fresh, read-only subagent from the harness's own subagent tool (`spawn_agent` in Codex with `fork_turns: "none"`, `Agent` in Claude Code, `task` in Copilot CLI), started without your history on its first call, so it judges the brief and not your reasoning. Give file pointers. Under `quoc-studio`, use the review row of its `models.md`, including effort. Otherwise leave the model unset and set effort by difficulty: `medium` for UI, copy, config, or a small fix; `high` for backend, data, concurrency, security, or math; `xhigh` for research or a cause still `unknown` after two attempts.
-
-If the advisor and your plan still disagree after one round, resume the same advisor with your evidence once, and, if it still disagrees, ask one second opinion from a new advisor (independent, not a re-check). Follow the advisor when the two agree.
+Output: cause or unknown, failed hypotheses, advisor model/result or `/boost` next step, chosen fix and verification status. An independent review cannot be replaced by the author's own verdict.

@@ -1,7 +1,5 @@
 # Docs
 
-Ported from pstack technical-writing (now part of write-for-human). Use for docs, RFCs, readmes, PR bodies, and commit messages.
-
 Write so a tired engineer understands on the first read. Run `../unslop/SKILL.md` on every text this skill touches. Output: the finished text. Done when the text has one mode, passes unslop, and no sentence has two readings.
 
 - When a rule makes a sentence worse, fix it another way or leave it alone.
@@ -49,6 +47,6 @@ One document, one mode. Split and link instead of mixing.
 
 ## Repo specifics
 
-- PR bodies and commit messages are writing too. Every layer except Diátaxis applies. Follow `../quoc-studio/pr-body.md`.
+- PR bodies and commit messages are writing too. Every layer except Diátaxis applies. Follow `../kin-studio/pr-body.md`.
 - Product UI strings are not documentation. Use the product's copy guidelines.
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and give the command that regenerates it.

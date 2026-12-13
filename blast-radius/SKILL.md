@@ -3,8 +3,6 @@ name: blast-radius
 description: Use for "blast radius of X", "what could this break", or a small diff you do not trust. Finds what a change could break outside the diff and proves the one fact it is safe because of.
 ---
 
-Ported from pstack.
-
 # Blast radius
 
 Find what a change breaks somewhere else, before it ships. Listing callers is not the job, because grep does that. The job is the breakage grep does not show. `how` says what the code does and `why` says why it has that shape.

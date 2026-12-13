@@ -1,9 +1,7 @@
-# Where transcripts live
+# Antigravity conversation evidence
 
-Each file is JSONL. Find the active workspace's directory for your harness. If you cannot tell which harness you are, check which of these exist for the workspace.
+Use explicit exports or report paths supplied for the active project. Antigravity storage layouts vary; do not guess internal directories or scan another project's history. Use the app's conversation history/export controls when available, and verify the workspace identity before reading.
 
-- **Cursor:** `~/.cursor/projects/<slug>/agent-transcripts/<uuid>/<uuid>.jsonl`. `<slug>` is the workspace path without the leading slash, each "/" turned into "-".
-- **Claude Code:** `~/.claude/projects/<slug>/<session-id>.jsonl`. `<slug>` is the workspace path with every non-alphanumeric character turned into "-" (`/Users/you/proj` becomes `-Users-you-proj`).
-- **Pi:** `~/.pi/agent/sessions/--<slug>--/<timestamp>_<id>.jsonl`. `<slug>` as for Cursor.
-- **Codex:** `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`, not grouped by workspace. Keep only files whose first line has `payload.cwd` equal to the workspace path.
-- **OpenCode:** `~/.local/share/opencode/storage/`. Sessions are JSON files under `session/<project-id>/`, with messages under `message/` and `part/`.
+For future authorized headless tasks, capture output using `agy -p "<task>" --model <resolved-model> --output-format stream-json > /private/path/run.jsonl`. This executes work; it does not export an existing conversation. The output contains init, step updates and results, but not necessarily the original user prompt. Preserve the prompt separately where needed, keeping secrets out of reports.
+
+A file path or saved conversation ID is evidence, not permission to resume it. Independent reviews always start a new context as `../delegate/SKILL.md` describes. If history cannot be accessed, use scoped Git history, issues and existing reports and label the missing history. Never claim a transcript search was complete without access.

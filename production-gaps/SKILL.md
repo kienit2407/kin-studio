@@ -13,7 +13,7 @@ Trace the user flow through the relevant failures in access, privacy, data integ
 
 ## References
 
-For unfamiliar capabilities and consequential designs the repo does not already address, use the `code-literature-review` skill.
+For unfamiliar capabilities and consequential designs the repo does not already address, inspect official documentation and mature reference implementations, cite the sources, and compare their constraints with this repository.
 
 ## Scope
 

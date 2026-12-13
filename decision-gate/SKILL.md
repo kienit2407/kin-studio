@@ -9,7 +9,7 @@ The agent decides by default.
 
 ## Steps
 
-1. **Research.** Use `../code-literature-review/SKILL.md`. Spike the top 2 or 3 options in a scratch worktree, never the task branch.
+1. **Research.** Inspect official documentation and maintained implementations; record evidence and constraints for each option. Spike the top 2 or 3 options in a scratch worktree, never the task branch.
 2. **Cheap fix first.** If a cheap, easy-to-undo workaround exists, apply it now. Rewrite only if it is not enough.
 3. **Decide.** If one option is clearly better, choose it and report `Decision: <choice> because <evidence>`. Do not ask.
 4. **Gate.** Stop and ask only when all three hold:

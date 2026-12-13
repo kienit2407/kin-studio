@@ -3,8 +3,6 @@ name: perfect-docs
 description: Use when writing, restructuring or auditing a library's docs site, deciding where a piece of documentation belongs, or adding a check that keeps docs true to the code.
 ---
 
-Ported from pstack.
-
 # Perfect docs
 
 Measure a docs site against this target. Every gap is a finding, and every change moves the site toward it. The target holds for any language and docs tool. Each automated check says what it must guarantee, and the project picks the tool. Output: a list of gaps against the target, or the changed docs. Done when each gap has a finding or a fix and each check below passes. For prose rules, run `../write-for-human/docs.md`.

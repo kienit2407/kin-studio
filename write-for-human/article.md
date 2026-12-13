@@ -1,7 +1,5 @@
 # Article
 
-Ported from pstack writing-fragments, writing-shape, and writing-beats (now part of write-for-human). Use when the user wants to turn ideas or raw material into an article. Three stages run in order: fragments (explore), then shape or beats (exploit). Run `../unslop/SKILL.md` on the article text.
-
 The user may start at any stage. Fragments are always optional if a pile of raw material already exists. After fragments, pick one of two ways to build: shape (block by block, a fixed structure) or beats (a journey the user steers option by option).
 
 ## Stage 1: Fragments

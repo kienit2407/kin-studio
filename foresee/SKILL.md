@@ -20,7 +20,7 @@ Read what the user wants before step 1. For a small change (docs, config, a typo
 2. **Walk the lenses.** Write findings for each lens. Mark a lens `none` only after you tried it.
    - **Edge cases**: empty, huge, duplicate, concurrent, slow, offline, failed halfway, permission denied, another OS or locale, first run, and upgrade. For code changes, use the `production-gaps` skill here.
    - **Unfinished work**: pieces from step 1 that the request or plan leaves out, plus work an earlier session left half done. Search the code the task touches for TODOs, stubs, skipped tests, and open ledger items, and name each one with its file.
-   - **Best practice**: how the platform, the standard, or mature projects solve this. Name the source. For code, use the `code-literature-review` skill.
+   - **Best practice**: how the platform, the standard, or mature projects solve this. Name the source. For code, inspect official documentation and relevant maintained reference implementations; cite the sources.
    - **Long term**: a direction that costs more now and less later, with its trade-off in one line, and the lock-in the current direction creates.
 3. **Sort.** Put each finding in one bucket. Done when every finding has a bucket.
    - **Do**: the user's outcome needs it, and it is reversible. Add it to the plan.

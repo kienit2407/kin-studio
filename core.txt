@@ -1,6 +1,6 @@
-quoc-studio
-quoc-skill-creator
-setup-quoc-studio
+kin-studio
+kin-skill-creator
+setup-kin-studio
 delegate
 escalate
 real-test
@@ -10,7 +10,6 @@ foresee
 decision-gate
 probe-issue
 long-task
-code-literature-review
 implicit-state
 security-check
 flow-diagram

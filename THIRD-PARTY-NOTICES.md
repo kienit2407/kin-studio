@@ -1,6 +1,16 @@
 # Third-party notices
 
-quoc-studio includes material adapted from the projects below, each under the MIT License.
+kin-studio is a fork and adaptation of **ducquocai/quoc-studio** for Google Antigravity.
+
+## Upstream: ducquocai/quoc-studio
+
+Source: https://github.com/ducquocai/quoc-studio
+
+Baseline commit: `6a3a53c8e7609af9a2d53ed69d91bb2cd4ae7ead`.
+
+Copyright (c) 2026 ducquoc97. The upstream MIT license and copyright notice are preserved verbatim in `LICENSE`. The retained workflow, playbooks, skills and supporting material derive from that repository. This edition renames the suite, removes its former platform infrastructure and research-specific skills, and adapts configuration and dispatch for Antigravity.
+
+Upstream includes material adapted from the projects below, each under the MIT License. Their notices and license texts are retained. The original names in this file document provenance, not installed skills.
 
 ## pstack
 
@@ -66,7 +76,7 @@ SOFTWARE.
 
 Source: https://github.com/davebcn87/pi-autoresearch
 
-Used for: `autoresearch-create`, `autoresearch-finalize`, `autoresearch-hooks`, and the `.auto/log.jsonl` log format. It was itself inspired by karpathy/autoresearch (https://github.com/karpathy/autoresearch).
+Historically used upstream for: `autoresearch-create`, `autoresearch-finalize`, `autoresearch-hooks`, and the `.auto/log.jsonl` log format. These skills and their runtime are removed from kin-studio; this notice is preserved as part of the upstream attribution record. It was itself inspired by karpathy/autoresearch (https://github.com/karpathy/autoresearch).
 
 Also credited, without a license copy here: show-me by Dex Horthy (https://github.com/humanlayer/skills), for the PR summary visuals.
 

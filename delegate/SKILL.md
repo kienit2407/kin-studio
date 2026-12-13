@@ -1,37 +1,32 @@
 ---
 name: delegate
-description: Hand work to a subagent or a fresh headless agent and get a finished result back. Use before spawning any subagent, when a subagent stops or fails, and when the harness has no subagent tool.
+description: Dispatch a bounded Antigravity headless task, independent review or grading pass with a saved role model, and verify its result.
 ---
 
-# Delegate
+# Delegate with agy
 
-A delegated agent knows only its brief. You see only its report. Both handoffs lose detail, so write the brief for a peer and check the result.
+## Operating rules
 
-## When
+1. **Independent Review / Grading / Clean-Context Subtask.** Run `agy -p "<self-contained task/review prompt including target files or git diff and exact rubric>" --model <resolved-model>` in a terminal. Resolve Work for implementation or testing, Review for independent review, and Grade for judging test evidence. Each independent pass starts a new process without `--continue` or `--conversation`, so it has no author conversation history. A fresh context still sees workspace files: supply raw requirements and evidence rather than the author's preferred conclusion.
+2. **Large Parallel Multi-Module Work.** Suggest or coordinate Antigravity's `/swarm` or Orchestrator mode when independent modules justify it. Give each writer disjoint files or its own worktree, track dependencies, and resolve role models from the same config. Do not assume the headless role mapping automatically changes native Orchestrator settings; configure supported seats explicitly or use headless tasks. Keep the author separate from reviewer and grader.
+3. **Trivial 1–2 File Edits.** Skip a headless session when the change is low risk. Inspect `git diff`, run relevant checks directly, and report them as direct verification. Security, workflow, skill behavior or independent-review requirements still need the relevant gate; never label self-verification an independent verdict.
 
-Delegate only independent work, a side task that should not block you, or a read across many files where you need the conclusion and not the file dumps. Do a lookup or a few tool calls yourself. Once you delegate a task, do not also run it yourself.
+## Resolve and launch
 
-## Brief
+Find the installed sibling `../kin-studio/config.py`, resolve its absolute path, and run from the target repository:
 
-1. Start with `Read <absolute path>/worker.md before anything else.` when the skill you run under has a `worker.md`, for example `quoc-studio`. Otherwise start with `Read <absolute path of the skill or doc the agent must follow>`.
-2. State the goal and the **done state** that ends the agent's work. Give the whole path to done, not one step of it.
-3. Say what you ruled out, which files and docs to read, and the scope limit. Do not hand over your hypothesis as fact.
-4. Tell the agent to message you only at its done state or when blocked, never for progress, because each message wakes you and costs a turn.
-5. When the brief holds a long build, test, or run, tell the agent to read the absolute path of `../long-task/SKILL.md` and follow the Long commands rule in `worker.md`. State your own check interval: no shorter than 25 to 30 minutes, and prefer the agent-completion notification.
-6. Name the output you want: a branch, a commit, a report, or a verdict, and its length limit. List the paths to read, and never paste file contents into the brief.
+```sh
+ROLE_MODEL=$(python3 /absolute/path/to/kin-studio/config.py resolve review) || exit
+TASK_PROMPT=$(cat /absolute/path/to/review-brief.txt) || exit
+agy -p "$TASK_PROMPT" --model "$ROLE_MODEL"
+```
 
-Done when the brief names the done state, the report rule, the long-task rule where a long run exists, and the output.
+Use `resolve work` or `resolve grade` for those roles. Config precedence and failures are defined in `../kin-studio/models.md`. Read it automatically before each dispatch; fail on invalid config or unavailable model rather than choosing another silently. Check `agy models` for availability before the first launch.
 
-If you cannot write a clear brief, you do not understand the task well enough to delegate it.
+The prompt starts `Read <absolute installed kin-studio path>/worker.md before anything else.` Include the project/worktree path, role, selected mode and mappings, task, scope, target files or diff path and base/head identity, exact acceptance rubric, required checks, protected state and expected report path. For reviewers and graders, state read-only, no edits, no commits, and require evidence for every finding. Enforce read-only tooling or use an isolated checkout when the harness supports it; a prompt alone is not a filesystem permission boundary.
 
-## Fresh agent without a subagent tool
+## Accept the result
 
-Run a headless CLI in the worktree: `codex exec`, `claude -p`, `copilot -p`, or `opencode run`. Pass the brief on stdin or as the prompt.
+Capture exit status and actual model information. Inspect the diff and run relevant checks yourself. A successful process or report alone is not proof of correctness. A missing CLI, authentication failure or unavailable model blocks independent verification; continue authorized local work and say what remains unverified.
 
-## Check the result
-
-- A report is an input to your next step, not the reply to the user. Read the diff and run the check yourself before you accept it.
-- Never let an agent grade its own work. Use a fresh agent that did not write the change.
-- **Resume limit.** Prefer a fresh narrow agent that gets the previous agent's report file over resuming. Resume the same agent at most twice, and never once its context is large (about 200k tokens). Exception: `../deep-question/SKILL.md` keeps one worker and one advisor per topic and resumes each at most 4 times while context is under 150k tokens and the cache lifetime has not passed. Hand results over through report files, not messages.
-- A subagent that stops, crashes, or leaves uncommitted work: commit its work as WIP, then give a fresh agent the original brief, the branch, and its report path, or finish it yourself.
-- A re-check (reviewer, tester, grader, advisor) takes the delta, the original brief, and the earlier report path; resume only within the limit above. Fresh means not the author, not new on every round.
+A follow-up gets the original rubric, delta and earlier evidence in a new self-contained prompt. Never reuse the author's session for review. Avoid concurrent writers and stop only processes you started. Commit, push, PR posting and merge remain subject to the user's scope and `../kin-studio/workflow.md`.

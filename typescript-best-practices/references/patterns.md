@@ -1,6 +1,6 @@
 # TypeScript patterns
 
-Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See the Type System Discipline and Boundary Discipline rows of `../../quoc-studio/principles.md`.
+Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic. See the Type System Discipline and Boundary Discipline rows of `../../kin-studio/principles.md`.
 
 ## Branded types
 
@@ -273,7 +273,7 @@ const config = { theme: "dark", cols: 3 } satisfies Config;
 
 ## Boundary validation
 
-Validate once where data crosses in. Trust types inside. See the Boundary Discipline row of `../../quoc-studio/principles.md`.
+Validate once where data crosses in. Trust types inside. See the Boundary Discipline row of `../../kin-studio/principles.md`.
 
 - **Wire formats** (proto, JSON-RPC): parse with `ignoreUnknownFields` so forward-compatible changes don't break old clients.
 - **Persisted JSON:** versioned blob with a try/catch around the parse.

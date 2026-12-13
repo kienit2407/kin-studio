@@ -19,4 +19,4 @@ Each stretch of this run's rows begins at one of its `start` rows, or the first 
 
 ## Reading this run's transcript
 
-Read only the active workspace's session directory, never a glob across projects, which would read unrelated private chats. Locations are in `transcripts.md`. In Cursor, use the `agent-transcripts/` directory the system prompt names.
+Use only explicitly supplied exports or reports for the active workspace as `transcripts.md` describes. Do not guess internal storage directories or scan unrelated private chats. If the original prompt or user messages were not exported, state that coverage gap rather than inferring a complete transcript.
