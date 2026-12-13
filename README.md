@@ -1,5 +1,7 @@
 # kin-studio (Google Antigravity `agy` Edition)
 
+Hướng dẫn sử dụng chi tiết (Tiếng Việt): [INSTRUCTIONS.md](./INSTRUCTIONS.md)
+
 A general-purpose Agent Skills suite for Google Antigravity and Gemini 4 Hydrogen, Neon and Carbon. It keeps **38 skills** and three playbooks: feature, refactoring and multi-phase plan.
 
 ## Workflow
